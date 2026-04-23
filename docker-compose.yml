@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # 1. Banco de Dados PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: ecopredictor_db
+    restart: always
+    environment:
+      POSTGRES_USER: eco_user
+      POSTGRES_PASSWORD: eco_password
+      POSTGRES_DB: ecopredictor
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. API FastAPI & Machine Learning
+  backend:
+    build: ./backend
+    container_name: ecopredictor_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://eco_user:eco_password@db:5432/ecopredictor
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  # 3. Dashboard Next.js
+  frontend:
+    build: ./frontend
+    container_name: ecopredictor_frontend
+    restart: always
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

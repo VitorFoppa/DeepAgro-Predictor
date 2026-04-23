@@ -1,0 +1,40 @@
+# --- Python & ML ---
+backend/venv/
+backend/__pycache__/
+backend/app/schemas/__pycache__/
+backend/app/api/__pycache__/
+backend/app/core/__pycache__/
+backend/app/ml/__pycache__/
+backend/app/models/__pycache__/
+backend/app/services/__pycache__/
+backend/*.pyc
+backend/.env
+backend/app/ml/*.pkl
+backend/app/__pycache__/main.cpython-312.pyc
+
+# --- PostgreSQL (Docker e Local) ---
+postgres_data/
+*.db
+
+# --- Node / Next.js (Frontend) ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+.turbo/
+
+# --- Docker ---
+.docker/
+
+# --- Environment & Logs ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.log
+
+# --- OS & IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
